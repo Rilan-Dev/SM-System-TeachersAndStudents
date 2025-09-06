@@ -32,6 +32,13 @@ dependencies:
 
   # Navigation
   go_router: ^12.1.1
+  flutter_launcher_icons: ^0.14.4
+  rename: ^3.1.0
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/edusync_logo.png"
 
 dev_dependencies:
   flutter_test:
@@ -47,9 +54,25 @@ flutter:
     - assets/icons/
 
   fonts:
+    # Inter (Variable Font)
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-VariableFont_opsz-wght.ttf
+          weight: 100  # variable font allows any weight from 100–900
+          style: normal
+
+    # PlusJakartaSans (Variable Font)
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-VariableFont_wght.ttf
+          weight: 100  # variable font allows any weight from 100–900
+          style: normal
+
+    # Poppins (Static Fonts)
     - family: Poppins
       fonts:
         - asset: assets/fonts/Poppins-Regular.ttf
+          weight: 400
         - asset: assets/fonts/Poppins-Medium.ttf
           weight: 500
         - asset: assets/fonts/Poppins-SemiBold.ttf

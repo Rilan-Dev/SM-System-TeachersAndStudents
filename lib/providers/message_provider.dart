@@ -1,16 +1,20 @@
-// message_provider.dart
-
+import 'package:edusync/global/dio_client.dart';
 import 'package:flutter/material.dart';
-import '../services/api_service.dart';
+import '../services/teacher_message_service.dart';
 
 class MessageProvider extends ChangeNotifier {
-  final ApiService _apiService;
+
+  late final DioClient _dioClient;
+  late final TeacherMessageService _messageService;
+
+
+  MessageProvider(this._dioClient) {
+    _messageService = TeacherMessageService(_dioClient);
+  }
 
   List<Map<String, dynamic>> _messages = [];
   bool _isLoading = false;
   String? _error;
-
-  MessageProvider(this._apiService);
 
   List<Map<String, dynamic>> get messages => _messages;
   bool get isLoading => _isLoading;
@@ -19,11 +23,14 @@ class MessageProvider extends ChangeNotifier {
   Future<void> fetchMessages() async {
     _isLoading = true;
     notifyListeners();
+    print('Fetching messages...');
     try {
-      final response = await _apiService.getMessages();
+      final response = await _messageService.getTeacherMessages();
+      print('Loaded messages: $response');
       _messages = List<Map<String, dynamic>>.from(response);
       _error = null;
     } catch (e) {
+      print('Error fetching messages: $e');
       _error = e.toString();
     } finally {
       _isLoading = false;
@@ -33,7 +40,7 @@ class MessageProvider extends ChangeNotifier {
 
   Future<bool> createMessage(Map<String, dynamic> data) async {
     try {
-      await _apiService.createMessage(data);
+      await _messageService.sendMessage(data);
       await fetchMessages();
       return true;
     } catch (e) {
@@ -45,7 +52,7 @@ class MessageProvider extends ChangeNotifier {
 
   Future<bool> updateMessage(int id, Map<String, dynamic> data) async {
     try {
-      await _apiService.updateMessage(id, data);
+      await _messageService.updateMessage(id, data);
       await fetchMessages();
       return true;
     } catch (e) {
@@ -55,14 +62,14 @@ class MessageProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> deleteMessage(int id) async {
-    try {
-      await _apiService.deleteMessage(id);
-      _messages.removeWhere((m) => m['id'] == id);
-      notifyListeners();
-    } catch (e) {
-      _error = e.toString();
-      notifyListeners();
-    }
-  }
+  // Future<void> deleteMessage(int id) async {
+  //   try {
+  //     await _messageService.deleteMessage(id);
+  //     _messages.removeWhere((m) => m['id'] == id);
+  //     notifyListeners();
+  //   } catch (e) {
+  //     _error = e.toString();
+  //     notifyListeners();
+  //   }
+  // }
 }

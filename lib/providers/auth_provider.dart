@@ -1,23 +1,38 @@
+import 'package:edusync/global/dio_client.dart';
+import 'package:edusync/services/storage_service.dart';
 import 'package:flutter/material.dart';
 import '../models/user.dart';
 import '../services/auth_service.dart';
 
 class AuthProvider extends ChangeNotifier {
-  final AuthService _authService;
-  
-  User? _currentUser;
-  bool _isLoading = false;
-  String? _error;
+  late final DioClient _dioClient;
+  late final AuthService _authService;
+  late final StorageService _storageService;
 
-  AuthProvider(this._authService) {
+  AuthProvider(this._dioClient, this._storageService) {
+    _authService = AuthService(_dioClient, _storageService);
     _initializeAuth();
   }
 
+  User? _currentUser;
+  bool _isLoading = false;
+  String? _error;
+  bool _isInitialized = false;
+
+
+  bool get isInitialized => _isInitialized;
   User? get currentUser => _currentUser;
   bool get isLoading => _isLoading;
   String? get error => _error;
   bool get isLoggedIn => _currentUser != null;
   String? get userRole => _currentUser?.role;
+
+  /// Call this during app startup
+  Future<void> initializeAuth() async {
+  await _authService.initializeAuth();
+  _isInitialized = true;
+  notifyListeners();
+  }
 
   Future<void> _initializeAuth() async {
     _isLoading = true;
@@ -41,6 +56,7 @@ class AuthProvider extends ChangeNotifier {
 
     try {
       _currentUser = await _authService.login(username, password);
+
       _isLoading = false;
       notifyListeners();
       return true;

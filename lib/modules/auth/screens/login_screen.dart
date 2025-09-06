@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../../../providers/auth_provider.dart';
 import '../../../theme/app_theme.dart';
 import '../widgets/login_form.dart';
 
@@ -46,7 +44,7 @@ class LoginScreen extends StatelessWidget {
                 Text(
                   'Student & Teacher Management System',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppTheme.textSecondaryColor,
+                    color: AppTheme.textSecondary,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -58,29 +56,29 @@ class LoginScreen extends StatelessWidget {
                 const SizedBox(height: 24),
                 
                 // Demo Credentials Info
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.blue.shade50,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.blue.shade200),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Demo Credentials:',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: AppTheme.primaryColor,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      _buildCredentialRow('Student', 'tn_student1', 'student123'),
-                      _buildCredentialRow('Teacher', 'tn_teacher1', 'teacher123'),
-                    ],
-                  ),
-                ),
+                // Container(
+                //   padding: const EdgeInsets.all(16),
+                //   decoration: BoxDecoration(
+                //     color: Colors.blue.shade50,
+                //     borderRadius: BorderRadius.circular(8),
+                //     border: Border.all(color: Colors.blue.shade200),
+                //   ),
+                //   child: Column(
+                //     crossAxisAlignment: CrossAxisAlignment.start,
+                //     children: [
+                //       Text(
+                //         'Demo Credentials:',
+                //         style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                //           color: AppTheme.primaryColor,
+                //           fontWeight: FontWeight.w600,
+                //         ),
+                //       ),
+                //       const SizedBox(height: 8),
+                //       _buildCredentialRow('Student', 'tn_student1', 'student123'),
+                //       _buildCredentialRow('Teacher', 'tn_teacher1', 'teacher123'),
+                //     ],
+                //   ),
+                // ),
               ],
             ),
           ),
@@ -101,7 +99,7 @@ class LoginScreen extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
-                color: AppTheme.textPrimaryColor,
+                color: AppTheme.textPrimary,
               ),
             ),
           ),
@@ -109,7 +107,7 @@ class LoginScreen extends StatelessWidget {
             '$username / $password',
             style: const TextStyle(
               fontSize: 12,
-              color: AppTheme.textSecondaryColor,
+              color: AppTheme.textSecondary,
             ),
           ),
         ],

@@ -170,7 +170,7 @@ class _SendMessageWidgetState extends State<SendMessageWidget> {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            color: AppTheme.textSecondaryColor,
+            color: AppTheme.textSecondary,
             fontSize: 12,
           ),
         ),

@@ -1,5 +1,4 @@
 import 'package:go_router/go_router.dart';
-import 'package:flutter/material.dart';
 
 import '../providers/auth_provider.dart';
 import '../modules/auth/screens/login_screen.dart';

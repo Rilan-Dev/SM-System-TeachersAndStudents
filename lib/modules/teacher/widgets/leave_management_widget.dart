@@ -112,13 +112,13 @@ class _LeaveManagementWidgetState extends State<LeaveManagementWidget>
                       Icon(
                         Icons.event_available,
                         size: 48,
-                        color: AppTheme.textSecondaryColor,
+                        color: AppTheme.textSecondary,
                       ),
                       const SizedBox(height: 12),
                       Text(
                         'No leave requests found',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: AppTheme.textSecondaryColor,
+                          color: AppTheme.textSecondary,
                         ),
                       ),
                     ],
@@ -217,7 +217,7 @@ class _LeaveManagementWidgetState extends State<LeaveManagementWidget>
             Text(
               'Duration: ${request.duration.replaceAll('_', ' ').toUpperCase()}',
               style: TextStyle(
-                color: AppTheme.textSecondaryColor,
+                color: AppTheme.textSecondary,
                 fontSize: 14,
               ),
             ),
@@ -225,7 +225,7 @@ class _LeaveManagementWidgetState extends State<LeaveManagementWidget>
             Text(
               'Dates: ${DateFormat('MMM dd, yyyy').format(request.startDate)} - ${DateFormat('MMM dd, yyyy').format(request.endDate)}',
               style: TextStyle(
-                color: AppTheme.textSecondaryColor,
+                color: AppTheme.textSecondary,
                 fontSize: 14,
               ),
             ),
@@ -233,7 +233,7 @@ class _LeaveManagementWidgetState extends State<LeaveManagementWidget>
             Text(
               'Total Days: ${request.totalDays}',
               style: TextStyle(
-                color: AppTheme.textSecondaryColor,
+                color: AppTheme.textSecondary,
                 fontSize: 14,
               ),
             ),
@@ -251,7 +251,7 @@ class _LeaveManagementWidgetState extends State<LeaveManagementWidget>
                 'Review Comments: ${request.reviewComments}',
                 style: TextStyle(
                   fontSize: 14,
-                  color: AppTheme.textSecondaryColor,
+                  color: AppTheme.textSecondary,
                   fontStyle: FontStyle.italic,
                 ),
               ),
@@ -271,7 +271,7 @@ class _LeaveManagementWidgetState extends State<LeaveManagementWidget>
       case 'pending':
         return AppTheme.warningColor;
       default:
-        return AppTheme.textSecondaryColor;
+        return AppTheme.textSecondary;
     }
   }
 

@@ -1,8 +1,8 @@
+import 'package:edusync/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../../../providers/student_provider.dart';
-import '../../../theme/app_theme.dart';
 import '../../../models/message.dart';
 
 class StudentMessagesTab extends StatelessWidget {
@@ -37,7 +37,7 @@ class StudentMessagesTab extends StatelessWidget {
                 Text(
                   studentProvider.error!,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppTheme.textSecondaryColor,
+                    color: AppTheme.textSecondary,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -64,7 +64,7 @@ class StudentMessagesTab extends StatelessWidget {
                 Icon(
                   Icons.message_outlined,
                   size: 64,
-                  color: AppTheme.textSecondaryColor,
+                  color: AppTheme.textSecondary,
                 ),
                 const SizedBox(height: 16),
                 Text(
@@ -75,7 +75,7 @@ class StudentMessagesTab extends StatelessWidget {
                 Text(
                   'You don\'t have any messages yet.',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppTheme.textSecondaryColor,
+                    color: AppTheme.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -134,7 +134,7 @@ class StudentMessagesTab extends StatelessWidget {
                       message.subject,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: message.isRead ? FontWeight.normal : FontWeight.w600,
-                        color: message.isRead ? AppTheme.textSecondaryColor : AppTheme.textPrimaryColor,
+                        color: message.isRead ? AppTheme.textSecondary : AppTheme.textPrimary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -160,7 +160,7 @@ class StudentMessagesTab extends StatelessWidget {
               Text(
                 message.content,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppTheme.textSecondaryColor,
+                  color: AppTheme.textSecondary,
                 ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -176,7 +176,7 @@ class StudentMessagesTab extends StatelessWidget {
                     Text(
                       'From: ${message.senderDetails!.fullName}',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppTheme.textSecondaryColor,
+                        color: AppTheme.textSecondary,
                       ),
                     ),
                   
@@ -188,7 +188,7 @@ class StudentMessagesTab extends StatelessWidget {
                         ? DateFormat('MMM dd, yyyy').format(message.sentAt!)
                         : DateFormat('MMM dd, yyyy').format(message.createdAt),
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppTheme.textSecondaryColor,
+                      color: AppTheme.textSecondary,
                     ),
                   ),
                 ],
@@ -242,7 +242,7 @@ class StudentMessagesTab extends StatelessWidget {
                 Text(
                   'Date: ${message.sentAt != null ? DateFormat('MMM dd, yyyy - hh:mm a').format(message.sentAt!) : DateFormat('MMM dd, yyyy - hh:mm a').format(message.createdAt)}',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: AppTheme.textSecondaryColor,
+                    color: AppTheme.textSecondary,
                   ),
                 ),
                 

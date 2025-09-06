@@ -36,7 +36,7 @@ class StudentProfileTab extends StatelessWidget {
                 Text(
                   studentProvider.error!,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppTheme.textSecondaryColor,
+                    color: AppTheme.textSecondary,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -98,13 +98,13 @@ class StudentProfileTab extends StatelessWidget {
                             Text(
                               'Roll No: ${profile.rollNumber}',
                               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: AppTheme.textSecondaryColor,
+                                color: AppTheme.textSecondary,
                               ),
                             ),
                             Text(
                               'Class: ${profile.className ?? 'N/A'} - ${profile.sectionName ?? 'N/A'}',
                               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: AppTheme.textSecondaryColor,
+                                color: AppTheme.textSecondary,
                               ),
                             ),
                           ],
@@ -225,7 +225,7 @@ class StudentProfileTab extends StatelessWidget {
               '$label:',
               style: const TextStyle(
                 fontWeight: FontWeight.w500,
-                color: AppTheme.textSecondaryColor,
+                color: AppTheme.textSecondary,
               ),
             ),
           ),
@@ -233,7 +233,7 @@ class StudentProfileTab extends StatelessWidget {
             child: Text(
               value,
               style: const TextStyle(
-                color: AppTheme.textPrimaryColor,
+                color: AppTheme.textPrimary,
               ),
             ),
           ),

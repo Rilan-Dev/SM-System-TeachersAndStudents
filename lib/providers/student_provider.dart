@@ -1,17 +1,23 @@
+import 'package:edusync/global/dio_client.dart';
 import 'package:flutter/material.dart';
 import '../models/student.dart';
 import '../models/message.dart';
-import '../services/api_service.dart';
+import '../services/student_message_service.dart';
 
 class StudentProvider extends ChangeNotifier {
-  final ApiService _apiService;
+  late final DioClient _dioClient;
+  late final StudentMessageService _studentMessageService;
+
+  StudentProvider(this._dioClient) {
+    _studentMessageService = StudentMessageService(_dioClient);
+  }
+
 
   Student? _profile;
   List<Message> _messages = [];
   bool _isLoading = false;
   String? _error;
 
-  StudentProvider(this._apiService);
 
   Student? get profile => _profile;
   List<Message> get messages => _messages;
@@ -24,7 +30,7 @@ class StudentProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final response = await _apiService.getStudentProfile();
+      final response = await _studentMessageService.getStudentProfile();
       // if (response['results'] != null && response['results'].isNotEmpty) {
       _profile = Student.fromJson(response);
       // }
@@ -42,7 +48,7 @@ class StudentProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final response = await _apiService.getMyMessages();
+      final response = await _studentMessageService.getMyMessages();
       _messages = response.map<Message>((json) => Message.fromJson(json as Map<String, dynamic>)).toList();
     } catch (e) {
       _error = e.toString();
@@ -54,7 +60,7 @@ class StudentProvider extends ChangeNotifier {
 
   Future<void> markMessageAsRead(int messageId) async {
     try {
-      await _apiService.markMessageAsRead(messageId);
+      await _studentMessageService.markMessageAsRead(messageId);
 
       // Update local message status
       final messageIndex = _messages.indexWhere((msg) => msg.id == messageId);
