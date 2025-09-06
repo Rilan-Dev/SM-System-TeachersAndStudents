@@ -44,10 +44,10 @@ class MessageListScreen extends StatelessWidget {
                         );
                       },
                     ),
-                    IconButton(
-                      icon: const Icon(Icons.delete),
-                      onPressed: () => provider.deleteMessage(msg['id']),
-                    ),
+                    // IconButton(
+                    //   icon: const Icon(Icons.delete),
+                    //   onPressed: () => provider.deleteMessage(msg['id']),
+                    // ),
                   ],
                 ),
               );
