@@ -44,7 +44,7 @@ class _AssignClassWidgetState extends State<AssignClassWidget> {
                 Text(
                   teacherProvider.error!,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppTheme.textSecondaryColor,
+                    color: AppTheme.textSecondary,
                   ),
                   textAlign: TextAlign.center,
                 ),
